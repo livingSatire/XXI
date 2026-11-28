@@ -3,7 +3,7 @@
 # This is our test file, to test other scripts.
 
 # Here we inport out other files
-. ./prelude.sh
+. /xxi/lib/prelude.sh
 
 # This is where we call the functions we wanted to test
 

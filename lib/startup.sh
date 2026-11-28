@@ -1,6 +1,6 @@
 #!/bin/sh
 
-. ./common_func.sh
+. /xxi/lib/common_func.sh
 
 require_root
 if_bash_set_posix # Set bash to posix mode

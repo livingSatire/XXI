@@ -1,5 +1,5 @@
 #!/bin/sh
-. ./common_func.sh
+. /xxi/lib/common_func.sh
 
 log() {
   require_root

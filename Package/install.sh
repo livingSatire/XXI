@@ -1,4 +1,4 @@
 #!/bin/sh
 
-. ./lib_install.sh
+. /xxi/Package/lib_install.sh
 

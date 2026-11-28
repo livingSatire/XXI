@@ -1,5 +1,5 @@
 #!/bin/sh
-. ../lib/prelude.sh
+. /xxi/lib/prelude.sh
 
 install() {
     require_root
