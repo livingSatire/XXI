@@ -15,13 +15,13 @@ check_depends() {
 }
 
 fetch_code() {
-    mkdir -p /xxi/build/[appname] || fail "Failed to make build dir"
-    cd /xxi/build/[appname] || fail "Failed to go to build dir when fetching code"
+    mkdir -p /xxi/Build/[appname] || fail "Failed to make build dir"
+    cd /xxi/Build/[appname] || fail "Failed to go to build dir when fetching code"
     wget [link] || fail "Failed to download code"
     tar xpvf [tarball] || fail "Failed to extract code"
 }
 
-build() {
+Build() {
     cd /xxi/build/[appname] || fail "Failed to go to build dir when building package"
     ./configure || fail "Failed to configure package"
     make || fail "Failed to make package"
