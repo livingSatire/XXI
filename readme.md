@@ -17,3 +17,4 @@ One of the main problems with most distros is a hard dependency on Bash for buil
 - POSIX shell
 - Mostly* POSIX-compliant userspace utilities (BusyBox, Toybox, GNU Utils)
 - A `tar` implementation
+- util-linux
