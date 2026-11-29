@@ -14,6 +14,7 @@ check_depends() {
 }
 
 fetch_code() {
+    ensure_dir /xxi/Build/
     mkdir -p /xxi/Build/bash || fail "Failed to make build dir"
     cd /xxi/Build/bash || fail "Failed to go to build dir when fetching code"
     wget https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz || fail "Failed to download code"

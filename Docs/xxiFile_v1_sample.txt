@@ -15,6 +15,7 @@ check_depends() {
 }
 
 fetch_code() {
+    ensure_dir /xxi/Build/
     mkdir -p /xxi/Build/[appname] || fail "Failed to make build dir"
     cd /xxi/Build/[appname] || fail "Failed to go to build dir when fetching code"
     wget [link] || fail "Failed to download code"
