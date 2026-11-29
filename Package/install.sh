@@ -1,4 +1,16 @@
 #!/bin/sh
 
-. /xxi/Package/lib_install.sh
+. /xxi/lib/root_func.sh
+. /xxi/lib/common_func.sh
 
+require_root
+
+# Check if we have 1 arg, if not, fail. 
+if [ "$#" -ne 1 ]; then
+    fail "install.sh needs 1 arg to know what to install. You have entered too many or too few."
+fi
+
+program=$1
+
+# --login breaks this due to the user xxi not having a home dir. You can make /home/xxi/ if you want to still use --login.
+su xxi -c "/bin/sh /xxi/lib/sub_install_script.sh $program"
