@@ -1,8 +1,9 @@
 #!/bin/bash
 
-# XXI_EDITION="Null" #We do not have a XXI_EDITION yet...
+. /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
 
-#log "setup script started" # The log function is not yet ready
+log "setup script started"
 xxi
 greet
 echo
