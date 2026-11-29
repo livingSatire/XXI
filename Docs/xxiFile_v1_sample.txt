@@ -3,8 +3,9 @@
 . /xxi/lib/common_func.sh
 . /xxi/lib/root_func.sh
 
-# [appname] xxiFile
-# xxiFile v1
+# XXI file for [appname]
+
+xxi_build_file_type="v1"
 
 check_depends() {
     check_command_exist make
