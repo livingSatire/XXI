@@ -1,7 +1,9 @@
 #!/bin/sh
 
 . /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
 
 require_root
-if_bash_set_posix # Set bash to posix mode
-# XXI_EDITION="Null" # No XXI edition yet
+if_bash_set_posix # Set bash to posix mode if using bash
+XXI_EDITION="Null" # No XXI edition yet
+chown -R xxi /xxi
