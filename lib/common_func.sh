@@ -55,7 +55,7 @@ require_root() {
     fi    
 }
 
-# Still need to find a clean way to do this, and test
-#user_log() {
-#  echo "$2" > /var/$user/$1/$(date)
-#}
+user_log() {
+    ensure_dir "/home/$user/.xxilog/$1"
+    echo "$2" >> "/home/$user/.xxilog/$1/$(date +%Y-%m-%d)" # First arg is program name, the other is content of the log
+}
