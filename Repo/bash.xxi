@@ -7,6 +7,9 @@
 
 xxi_build_file_type="v1"
 
+# Package_state can be Stable, unstable, untested, in_dev
+package_state=""
+
 check_depends() {
     check_command_exist make
     check_command_exist gcc
