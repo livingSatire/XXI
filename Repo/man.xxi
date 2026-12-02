@@ -1,0 +1,30 @@
+#!/bin/sh
+
+. /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
+
+# XXI file for man
+
+xxi_build_file_type="v1"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state="in_dev"
+
+check_depends() {
+    check_command_exist make
+    check_command_exist wget
+    check_command_exist tar
+}
+
+fetch_code() {
+    ensure_dir /xxi/Build/
+    mkdir -p /xxi/Build/man || fail "Failed to make build dir"
+    cd /xxi/Build/man || fail "Failed to go to build dir when fetching code"
+    wget https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz || fail "Failed to download code"
+    tar xpvf man-pages-6.20.tar.xz || fail "Failed to extract code"
+}
+
+Build() {
+    cd /xxi/build/man || fail "Failed to go to build dir when building package"
+    make -R prefix=/usr install || fail "Failed to install package"
+}
