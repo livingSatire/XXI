@@ -1,0 +1,33 @@
+#!/bin/sh
+
+. /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
+
+# XXI file for tar
+
+xxi_build_file_type="v1"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state="in_dev"
+
+check_depends() {
+    check_command_exist make
+    check_command_exist gcc
+    check_command_exist wget
+    check_command_exist tar # Ironic... but good for updates or installing XXI
+}
+
+fetch_code() {
+    ensure_dir /xxi/Build/
+    mkdir -p /xxi/Build/tar || fail "Failed to make build dir"
+    cd /xxi/Build/tar || fail "Failed to go to build dir when fetching code"
+    wget https://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz || fail "Failed to download code"
+    tar xpvf tar-1.35.tar.xz || fail "Failed to extract code"
+}
+
+Build() {
+    cd /xxi/build/tar || fail "Failed to go to build dir when building package"
+    ./configure --prefix=/usr || fail "Failed to configure package"
+    make || fail "Failed to make package"
+    make install || fail "Failed to install package"
+}
