@@ -1,0 +1,33 @@
+#!/bin/sh
+
+. /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
+
+# XXI file for XZ
+
+xxi_build_file_type="v1"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state="in_dev"
+
+check_depends() {
+    check_command_exist make
+    check_command_exist gcc
+    check_command_exist wget
+    check_command_exist tar
+}
+
+fetch_code() {
+    ensure_dir /xxi/Build/
+    mkdir -p /xxi/Build/XZ || fail "Failed to make build dir"
+    cd /xxi/Build/XZ || fail "Failed to go to build dir when fetching code"
+    wget https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz || fail "Failed to download code"
+    tar xpvf xz-5.8.4.tar.gz || fail "Failed to extract code"
+}
+
+Build() {
+    cd /xxi/build/XZ || fail "Failed to go to build dir when building package"
+    ./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/xz || fail "Failed to configure package"
+    make || fail "Failed to make package"
+    make install || fail "Failed to install package"
+}
