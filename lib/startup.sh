@@ -6,4 +6,4 @@
 require_root
 if_bash_set_posix # Set bash to posix mode if using bash
 XXI_EDITION="Null" # No XXI edition yet
-chown -R xxi /xxi
+chown -R xxi /xxi/
