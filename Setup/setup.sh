@@ -13,6 +13,7 @@ print_system_info
 echo "Setting up XXI system folders."
 mkdir /xxi/ && echo "/xxi/ created"
 mkdir /xxi/ && echo "/xxi/build created"
+mkdir /xxi/log/ && echo "/xxi/log created"
 mkdir /var/xxi/ && echo "/var/xxi created"
 
 echo "Setting up XXI user."
