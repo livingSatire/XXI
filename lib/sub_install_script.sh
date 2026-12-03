@@ -24,8 +24,8 @@ case $user_input in
     *) fail "Not a vaild input" ;;
 esac
 echo "Fetching code for $program"
-fetch_code
+fetch_code || fail "$program .xxi fetch_code function failed"
 echo "building $program"
-build
+build || fail "$program .xxi build function failed"
 xxi
 echo "program installed"
