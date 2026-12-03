@@ -26,7 +26,7 @@ fetch_code() {
 }
 
 build() {
-    cd /xxi/build/XZ || fail "Failed to go to build dir when building package"
+    cd /xxi/Build/XZ || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/xz || fail "Failed to configure package"
     make || fail "Failed to make package"
     make install || fail "Failed to install package"
