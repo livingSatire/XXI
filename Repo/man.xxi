@@ -25,6 +25,6 @@ fetch_code() {
 }
 
 build() {
-    cd /xxi/build/man || fail "Failed to go to build dir when building package"
+    cd /xxi/Build/man/man-pages-6.20 || fail "Failed to go to build dir when building package"
     make -R prefix=/usr install || fail "Failed to install package"
 }
