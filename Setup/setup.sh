@@ -20,8 +20,8 @@ userdel xxi > /dev/null # Mostly for testing
 useradd -s /bin/sh -M xxi
 
 echo "Moving ownership of xxi files to xxi user."
-chown -r /xxi/
-chown -r xxi /var/xxi/
+chown -R /xxi/
+chown -R xxi /var/xxi/
 
 echo "Switching to xxi user"
 su xxi
