@@ -24,7 +24,7 @@ fetch_code() {
     tar xpvf man-pages-6.20.tar.xz || fail "Failed to extract code"
 }
 
-Build() {
+build() {
     cd /xxi/build/man || fail "Failed to go to build dir when building package"
     make -R prefix=/usr install || fail "Failed to install package"
 }

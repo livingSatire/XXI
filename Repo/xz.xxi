@@ -25,7 +25,7 @@ fetch_code() {
     tar xpvf xz-5.8.4.tar.gz || fail "Failed to extract code"
 }
 
-Build() {
+build() {
     cd /xxi/build/XZ || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/xz || fail "Failed to configure package"
     make || fail "Failed to make package"

@@ -25,9 +25,10 @@ fetch_code() {
     tar xpvf tar-1.35.tar.xz || fail "Failed to extract code"
 }
 
-Build() {
+build() {
     cd /xxi/build/tar || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr || fail "Failed to configure package"
     make || fail "Failed to make package"
     make install || fail "Failed to install package"
 }
+
