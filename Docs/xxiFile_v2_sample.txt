@@ -1,0 +1,38 @@
+#!/bin/sh
+
+. /xxi/lib/common_func.sh
+. /xxi/lib/root_func.sh
+
+# XXI file for [appname]
+
+xxi_build_file_type="v2"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state=""
+
+check_depends() {
+    check_command_exist make
+    check_command_exist gcc
+    check_command_exist wget
+    check_command_exist tar
+    check_command_exist nonexistent # Here is an error for testing
+}
+
+fetch_code() {
+    ensure_dir /xxi/Build/
+    mkdir -p /xxi/Build/[appname] || fail "Failed to make build dir"
+    cd /xxi/Build/[appname] || fail "Failed to go to build dir when fetching code"
+    wget [link] || fail "Failed to download code"
+    tar xpvf [tarball] || fail "Failed to extract code"
+}
+
+build() {
+    cd /xxi/build/[appname] || fail "Failed to go to build dir when building package"
+    ./configure || fail "Failed to configure package"
+    make || fail "Failed to make package"
+}
+
+install() {
+    cd /xxi/build/[appname] || fail "Failed to go to build dir when installing package"
+    make install || fail "Failed to install package"
+}

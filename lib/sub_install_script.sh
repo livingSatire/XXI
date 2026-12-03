@@ -27,5 +27,3 @@ echo "Fetching code for $program"
 fetch_code || fail "$program .xxi fetch_code function failed"
 echo "building $program"
 build || fail "$program .xxi build function failed"
-xxi
-echo "program installed"

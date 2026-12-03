@@ -5,7 +5,7 @@
 
 # XXI file for tar
 
-xxi_build_file_type="v1"
+xxi_build_file_type="v2"
 
 # Package_state can be Stable, unstable, untested, in_dev
 package_state="in_dev"
@@ -26,9 +26,12 @@ fetch_code() {
 }
 
 build() {
-    cd /xxi/Build/tar || fail "Failed to go to build dir when building package"
+    cd /xxi/Build/tar/tar-1.35 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr || fail "Failed to configure package"
     make || fail "Failed to make package"
-    make install || fail "Failed to install package"
 }
 
+install() {
+    cd /xxi/Build/tar/tar-1.35 || fail "Failed to go to build dir when installing package"
+    make install || fail "Failed to install package"
+}

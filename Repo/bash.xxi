@@ -5,10 +5,10 @@
 
 # XXI file for Bash
 
-xxi_build_file_type="v1"
+xxi_build_file_type="v2"
 
 # Package_state can be Stable, unstable, untested, in_dev
-package_state=""
+package_state="in_dev"
 
 check_depends() {
     check_command_exist make
@@ -29,5 +29,9 @@ build() {
     cd /xxi/Build/bash/bash-5.3 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --without-bash-malloc --docdir=/usr/share/doc/bash || fail "Failed to configure package" 
     make || fail "Failed to make package"
+}
+
+install() {
+    cd /xxi/Build/bash/bash-5.3 || fail "Failed to go to build dir when installing package"
     make DESTDIR=/ install || fail "Failed to install package"
 }

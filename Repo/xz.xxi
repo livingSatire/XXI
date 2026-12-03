@@ -5,7 +5,7 @@
 
 # XXI file for XZ
 
-xxi_build_file_type="v1"
+xxi_build_file_type="v2"
 
 # Package_state can be Stable, unstable, untested, in_dev
 package_state="in_dev"
@@ -26,8 +26,11 @@ fetch_code() {
 }
 
 build() {
-    cd /xxi/Build/XZ || fail "Failed to go to build dir when building package"
+    cd /xxi/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/xz || fail "Failed to configure package"
-    make || fail "Failed to make package"
+}
+
+install() {
+    cd /xxi/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when installing package"
     make install || fail "Failed to install package"
 }
