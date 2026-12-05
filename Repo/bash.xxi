@@ -8,7 +8,7 @@
 xxi_build_file_type="v2"
 
 # Package_state can be Stable, unstable, untested, in_dev
-package_state="in_dev"
+package_state="Stable"
 
 check_depends() {
     check_command_exist make
