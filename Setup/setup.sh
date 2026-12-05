@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 . /xxi/lib/common_func.sh
 . /xxi/lib/root_func.sh
