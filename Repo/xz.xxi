@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 # XXI file for XZ
 
@@ -18,19 +18,19 @@ check_depends() {
 }
 
 fetch_code() {
-    ensure_dir /xxi/Build/
-    mkdir -p /xxi/Build/XZ || fail "Failed to make build dir"
-    cd /xxi/Build/XZ || fail "Failed to go to build dir when fetching code"
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/XZ || fail "Failed to make build dir"
+    cd /XXI/Build/XZ || fail "Failed to go to build dir when fetching code"
     wget https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz || fail "Failed to download code"
     tar xpvf xz-5.8.4.tar.gz || fail "Failed to extract code"
 }
 
 build() {
-    cd /xxi/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when building package"
+    cd /XXI/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/xz || fail "Failed to configure package"
 }
 
 install() {
-    cd /xxi/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when installing package"
+    cd /XXI/Build/XZ/xz-5.8.4 || fail "Failed to go to build dir when installing package"
     make install || fail "Failed to install package"
 }

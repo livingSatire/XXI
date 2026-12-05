@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 # XXI file for Bash
 
@@ -18,20 +18,20 @@ check_depends() {
 }
 
 fetch_code() {
-    ensure_dir /xxi/Build/
-    mkdir -p /xxi/Build/bash || fail "Failed to make build dir"
-    cd /xxi/Build/bash || fail "Failed to go to build dir when fetching code"
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/bash || fail "Failed to make build dir"
+    cd /XXI/Build/bash || fail "Failed to go to build dir when fetching code"
     wget https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz || fail "Failed to download code"
     tar xpvf bash-5.3.tar.gz || fail "Failed to extract code"
 }
 
 build() {
-    cd /xxi/Build/bash/bash-5.3 || fail "Failed to go to build dir when building package"
+    cd /XXI/Build/bash/bash-5.3 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr --without-bash-malloc --docdir=/usr/share/doc/bash || fail "Failed to configure package" 
     make || fail "Failed to make package"
 }
 
 install() {
-    cd /xxi/Build/bash/bash-5.3 || fail "Failed to go to build dir when installing package"
+    cd /XXI/Build/bash/bash-5.3 || fail "Failed to go to build dir when installing package"
     make DESTDIR=/ install || fail "Failed to install package"
 }

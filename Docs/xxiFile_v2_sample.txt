@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 # XXI file for [appname]
 
@@ -19,20 +19,20 @@ check_depends() {
 }
 
 fetch_code() {
-    ensure_dir /xxi/Build/
-    mkdir -p /xxi/Build/[appname] || fail "Failed to make build dir"
-    cd /xxi/Build/[appname] || fail "Failed to go to build dir when fetching code"
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/[appname] || fail "Failed to make build dir"
+    cd /XXI/Build/[appname] || fail "Failed to go to build dir when fetching code"
     wget [link] || fail "Failed to download code"
     tar xpvf [tarball] || fail "Failed to extract code"
 }
 
 build() {
-    cd /xxi/build/[appname] || fail "Failed to go to build dir when building package"
+    cd /XXI/build/[appname] || fail "Failed to go to build dir when building package"
     ./configure || fail "Failed to configure package"
     make || fail "Failed to make package"
 }
 
 install() {
-    cd /xxi/build/[appname] || fail "Failed to go to build dir when installing package"
+    cd /XXI/build/[appname] || fail "Failed to go to build dir when installing package"
     make install || fail "Failed to install package"
 }

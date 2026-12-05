@@ -1,7 +1,7 @@
 #!/bin/sh
-. /xxi/lib/common_func.sh
+. /XXI/lib/common_func.sh
 
 log() {
   require_root
-  echo "$(date): $1" >> /xxi/log/system_log 
+  echo "$(date): $1" >> /XXI/log/system_log 
 }

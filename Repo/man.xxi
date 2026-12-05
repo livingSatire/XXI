@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 # XXI file for man
 
@@ -17,18 +17,18 @@ check_depends() {
 }
 
 fetch_code() {
-    ensure_dir /xxi/Build/
-    mkdir -p /xxi/Build/man || fail "Failed to make build dir"
-    cd /xxi/Build/man || fail "Failed to go to build dir when fetching code"
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/man || fail "Failed to make build dir"
+    cd /XXI/Build/man || fail "Failed to go to build dir when fetching code"
     wget https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz || fail "Failed to download code"
     tar xpvf man-pages-6.20.tar.xz || fail "Failed to extract code"
 }
 
 build() {
-    cd /xxi/Build/man/man-pages-6.20 || fail "Failed to go to build dir when building package"
+    cd /XXI/Build/man/man-pages-6.20 || fail "Failed to go to build dir when building package"
 }
 
 install() {
-    cd /xxi/Build/man/man-pages-6.20 || fail "Failed to go to build dir when installing package"
+    cd /XXI/Build/man/man-pages-6.20 || fail "Failed to go to build dir when installing package"
     make -R prefix=/usr install || fail "Failed to install package"
 }

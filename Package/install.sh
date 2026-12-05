@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/root_func.sh
-. /xxi/lib/common_func.sh
+. /XXI/lib/root_func.sh
+. /XXI/lib/common_func.sh
 
 require_root
 
@@ -15,9 +15,9 @@ fi
 program=$1
 
 # --login breaks this due to the user xxi not having a home dir. You can make /home/xxi/ if you want to still use --login.
-if su xxi -c "/bin/sh /xxi/lib/sub_install_script.sh $program"; then
+if su xxi -c "/bin/sh /XXI/lib/sub_install_script.sh $program"; then
     log "Installation of $program completed successfully"
-    . /xxi/Repo/$program.xxi
+    . /XXI/Repo/$program.xxi
     install || fail "install function of $program failed"
     xxi
     echo "Install of $program done"

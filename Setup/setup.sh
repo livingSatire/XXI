@@ -11,9 +11,9 @@ echo "SYSTEM INFO"
 print_system_info
 
 echo "Setting up XXI system folders."
-mkdir /xxi/ && echo "/xxi/ created"
-mkdir /xxi/ && echo "/xxi/build created"
-mkdir /xxi/log/ && echo "/xxi/log created"
+mkdir /XXI/ && echo "/xxi/ created"
+mkdir /XXI/build && echo "/xxi/build created"
+mkdir /XXI/log/ && echo "/xxi/log created"
 mkdir /var/xxi/ && echo "/var/xxi created"
 
 echo "Setting up XXI user."
@@ -24,7 +24,7 @@ else
     adduser -D -H -s /bin/sh xxi
 fi
 echo "Moving ownership of xxi files to xxi user."
-chown -R /xxi/
+chown -R /XXI/
 chown -R xxi /var/xxi/
 
 echo "Switching to xxi user"

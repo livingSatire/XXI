@@ -1,17 +1,17 @@
 #!/bin/sh
 
-. /xxi/lib/root_func.sh
-. /xxi/lib/common_func.sh
+. /XXI/lib/root_func.sh
+. /XXI/lib/common_func.sh
 
 program=$1
 
 echo "Installing $program"
-cd /xxi/Repo/ || fail "Failed to go to Repo dir."
+cd /XXI/Repo/ || fail "Failed to go to Repo dir."
 ls | grep "$program.xxi" > /dev/null;
 if [ "$?" -eq "1" ]; then
-    fail "Program $program not found in /xxi/Repo"
+    fail "Program $program not found in /XXI/Repo"
 fi
-. /xxi/Repo/$program.xxi
+. /XXI/Repo/$program.xxi
 echo "Checking for required programs:"
 check_depends
 echo "Done checking. Continue? (y/n)"

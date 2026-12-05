@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 # XXI file for tar
 
@@ -18,20 +18,20 @@ check_depends() {
 }
 
 fetch_code() {
-    ensure_dir /xxi/Build/
-    mkdir -p /xxi/Build/tar || fail "Failed to make build dir"
-    cd /xxi/Build/tar || fail "Failed to go to build dir when fetching code"
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/tar || fail "Failed to make build dir"
+    cd /XXI/Build/tar || fail "Failed to go to build dir when fetching code"
     wget https://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz || fail "Failed to download code"
     tar xpvf tar-1.35.tar.xz || fail "Failed to extract code"
 }
 
 build() {
-    cd /xxi/Build/tar/tar-1.35 || fail "Failed to go to build dir when building package"
+    cd /XXI/Build/tar/tar-1.35 || fail "Failed to go to build dir when building package"
     ./configure --prefix=/usr || fail "Failed to configure package"
     make || fail "Failed to make package"
 }
 
 install() {
-    cd /xxi/Build/tar/tar-1.35 || fail "Failed to go to build dir when installing package"
+    cd /XXI/Build/tar/tar-1.35 || fail "Failed to go to build dir when installing package"
     make install || fail "Failed to install package"
 }
