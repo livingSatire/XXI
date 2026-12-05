@@ -38,7 +38,7 @@ greet() {
 print_system_info() {
     echo "Kernel: $(uname -r)"
     echo "User ID: $(id -u)"
-    echo "System Up Since: $(who -b)"
+    echo "System Uptime: $(uptime)"
 }
 
 fail() {
