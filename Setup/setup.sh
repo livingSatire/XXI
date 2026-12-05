@@ -18,8 +18,11 @@ mkdir /var/xxi/ && echo "/var/xxi created"
 
 echo "Setting up XXI user."
 userdel xxi > /dev/null # Mostly for testing
-useradd -s /bin/sh -M xxi
-
+if command -v useradd >/dev/null 2>&1; then
+    useradd -M -s /bin/sh xxi
+else
+    adduser -D -H -s /bin/sh xxi
+fi
 echo "Moving ownership of xxi files to xxi user."
 chown -R /xxi/
 chown -R xxi /var/xxi/
