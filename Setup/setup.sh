@@ -24,8 +24,8 @@ else
     adduser -D -H -s /bin/sh xxi
 fi
 echo "Moving ownership of xxi files to xxi user."
-chown -R /XXI/
-chown -R xxi /var/xxi/
+chown -R xxi:xxi /XXI/
+chown -R xxi:xxi /var/xxi/
 
 echo "Switching to xxi user"
 su xxi
