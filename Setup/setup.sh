@@ -1,7 +1,7 @@
 #!/bin/sh
 
-. /xxi/lib/common_func.sh
-. /xxi/lib/root_func.sh
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
 
 log "setup script started"
 xxi
