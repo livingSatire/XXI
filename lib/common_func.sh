@@ -59,3 +59,9 @@ user_log() {
     ensure_dir "/home/$user/.xxilog/$1"
     echo "$2" >> "/home/$user/.xxilog/$1/$(date +%Y-%m-%d)" # First arg is program name, the other is content of the log
 }
+
+read_password() {
+    stty -echo  # Turn off echo
+    read password
+    stty echo   # Turn it back on
+}
