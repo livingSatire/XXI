@@ -17,21 +17,44 @@ Imagine a world where you install a distro. You get used to it, and you build al
 - util-linux
 - (Full dependencies are not yet documented)
 
-### Building/Installation Host system dependencies
-- A fine Linux system to bootstrap from
+### Building/Installation Host system dependencies for Ubuntu
 - A Turing-complete computer with Linux kernel support
 - wget
+- bc
+- binutils
+- bison
+- dwarves
+- flex
 - gcc
-- make
+- git
+- gnupg2
+- gzip
+- libelf-dev
+- libncurses5-dev
+- libssl-dev
+- make 
+- openssl
+- pahole
+- perl-base
+- rsync
 - tar
-- (Full dependencies are not yet documented)
+- xz-utils
+- autoconf
+- gperf
+- autopoint
+- texinfo
+- texi2html
+- gettext
+- gawk
+- bzip2
+- libtool
 
 Todo
 - [x] Build package compilation and installation system
-- [ ] Have .xxi files choose where to install (Needed for installation, and useful for other tasks)
+- [ ] Have .xxi files choose where to install (Needed for installation, and useful for other tasks like chroot installs)
 - [ ] Write system installation guide
 - [ ] Write XXI system setup script (XXI user setup, package system setup, etc)
-- [ ] Document .xxi package file
+- [X] Document .xxi package file
 - [ ] Write .xxi files for needed apps
 - [ ] Write Linux kernel management toolset
 - Many more
