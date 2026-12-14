@@ -17,7 +17,7 @@ mkdir /XXI/log/ && echo "/xxi/log created"
 mkdir /var/xxi/ && echo "/var/xxi created"
 
 echo "Setting up XXI user."
-userdel xxi > /dev/null # Mostly for testing
+userdel xxi > /dev/null # When running on a mashine with a preexisting xxi user, you must first remove it.
 if command -v useradd >/dev/null 2>&1; then
     useradd -M -s /bin/sh xxi
 else
