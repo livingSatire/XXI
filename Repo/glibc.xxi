@@ -15,19 +15,29 @@ check_depends() {
     check_command_exist gcc
     check_command_exist wget
     check_command_exist tar
+    check_command_exist sed
+    check_command_exist gawk
+    check_command_exist bison
+    check_command_exist python3
+    check_command_exist perl
+    check_command_exist m4
+    check_command_exist makeinfo
+    check_command_exist ld
 }
 
 fetch_code() {
     ensure_dir /XXI/Build/
     mkdir -p /XXI/Build/glibc || fail "Failed to make build dir"
     cd /XXI/Build/glibc || fail "Failed to go to build dir when fetching code"
-    wget [link] || fail "Failed to download code"
-    tar xpvf [tarball] || fail "Failed to extract code"
+    wget https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz || fail "Failed to download code"
+    tar xpvf glibc-2.44.tar.xz || fail "Failed to extract code"
 }
 
 build() {
-    cd /XXI/build/gcc || fail "Failed to go to build dir when building package"
-    ./configure --prefix=/usr --disable-werror --disable-nscd libc_cv_slibdir=/usr/lib --enable-stack-protector=strong --enable-kernel=5.10 || fail "Failed to configure package"
+    cd /XXI/Build/glibc/glibc-2.44 || fail "Failed to go to build dir when building package"
+    mkdir build || fail
+    cd build || fail
+    ../configure --prefix=/usr --disable-werror --disable-nscd libc_cv_slibdir=/usr/lib --enable-stack-protector=strong --enable-kernel=5.10 || fail "Failed to configure package"
     make || fail "Failed to make package"
 }
 
@@ -35,16 +45,16 @@ install() {
     rm -f /usr/sbin/nscd
     systemctl disable --now nscd >> /dev/null # LFS says this is needed for systemd systems. It will fail on non systemd systems, but that does not matter
 
-    cd /XXI/build/glibc || fail "Failed to go to build dir when installing package"
+    cd /XXI/Build/glibc/glibc-2.44/build || fail "Failed to go to build dir when installing package"
     sed '/test-installation/s@$(PERL)@echo not running@' -i ../Makefile
     touch /etc/ld.so.conf # Fix a harmless error
     make DESTDIR=$PWD/dest install
-    install -vm755 dest/usr/lib/*.so.* /usr/lib
+    command install -vm755 dest/usr/lib/*.so.* /usr/lib # Avoid calling install func recursively
 
     make install || fail "Failed to install package"
 
     sed '/RTLDLIST=/s@/usr@@g' -i /usr/bin/ldd
-    
+
     localedef -i C -f UTF-8 C.UTF-8
     localedef -i cs_CZ -f UTF-8 cs_CZ.UTF-8
     localedef -i de_DE -f ISO-8859-1 de_DE
@@ -97,13 +107,16 @@ install() {
     rpc: files
 
     # End /etc/nsswitch.conf
-    EOF
+EOF
 
-    cd ..
+    cd /XXI/Build/glibc/
+    mkdir tzdata || fail
+    cd tzdata || fail
     wget https://www.iana.org/time-zones/repository/releases/tzdata2026c.tar.gz
     tar -xf ./tzdata2026c.tar.gz
     ZONEINFO=/usr/share/zoneinfo
-    mkdir -pv $ZONEINFO/{posix,right}
+    mkdir -pv $ZONEINFO/posix
+    mkdir -pv $ZONEINFO/right
     for tz in etcetera southamerica northamerica europe africa antarctica  \
             asia australasia backward; do
         zic -L /dev/null   -d $ZONEINFO       ${tz}
@@ -121,6 +134,6 @@ install() {
     /usr/local/lib
     /opt/lib
     include /etc/ld.so.conf.d/*.conf
-    EOF
+EOF
     mkdir -pv /etc/ld.so.conf.d
 }
