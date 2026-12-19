@@ -45,3 +45,18 @@ sdX3 - the rest of the disk (root partion)
 
 ### Make Sorce folder
 `mkdir -v /mnt/xxi/sources`
+
+## Install needed tools on host system
+### Ubuntu install command
+`sudo apt install bc binutils bison dwarves flex gcc git gnupg2 gzip libelf-dev libncurses5-dev libssl-dev make openssl pahole perl-base rsync tar xz-utils autoconf gperf autopoint texinfo texi2html gettext gawk bzip2 libtool`
+
+## Setup FHS Filesystem in /mnt/xxi
+`cd /mnt/xxi`
+`mkdir /mnt/xxi/{boot, proc, sys, dev, usr}`
+`cd usr && mkdir /mnt/xxi/{lib, lib64, bin, sbin}`
+`cd /mnt/xxi/`
+`ln -s usr/lib lib`
+`ln -s usr/lib64 lib64`
+`ln -s usr/bin bin`
+`ln -s usr/sbin sbin`
+`export XXI="/mnt/xxi/root"`
