@@ -1,0 +1,53 @@
+#!/bin/sh
+
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
+
+# XXI file for util-linux
+
+xxi_build_file_type="v2"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state="in_dev"
+
+check_depends() {
+    check_command_exist make
+    check_command_exist gcc
+    check_command_exist wget
+    check_command_exist tar
+}
+
+fetch_code() {
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/util-linux || fail "Failed to make build dir"
+    cd /XXI/Build/util-linux || fail "Failed to go to build dir when fetching code"
+    wget https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.2.tar.xz || fail "Failed to download code"
+    tar xpvf util-linux-2.42.2.tar.xz || fail "Failed to extract code"
+}
+
+build() {
+    cd /XXI/build/util-linux-2.42.2 || fail "Failed to go to build dir when building package"
+    ./configure --bindir=/usr/bin     \
+                --libdir=/usr/lib     \
+                --runstatedir=/run    \
+                --sbindir=/usr/sbin   \
+                --disable-chfn-chsh   \
+                --disable-login       \
+                --disable-nologin     \
+                --disable-su          \
+                --disable-setpriv     \
+                --disable-runuser     \
+                --disable-pylibmount  \
+                --disable-liblastlog2 \
+                --disable-static      \
+                --without-python      \
+                ADJTIME_PATH=/var/lib/hwclock/adjtime \
+                --docdir=/usr/share/doc/util-linux-2.42.2 \
+                --prefix=/usr || fail "Failed to configure package"
+    make || fail "Failed to make package"
+}
+
+install() {
+    cd /XXI/build/util-linux-2.42.2 || fail "Failed to go to build dir when installing package"
+    make install || fail "Failed to install package"
+}
