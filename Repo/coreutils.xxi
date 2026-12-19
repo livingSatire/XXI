@@ -1,0 +1,37 @@
+#!/bin/sh
+
+. /XXI/lib/common_func.sh
+. /XXI/lib/root_func.sh
+
+# XXI file for coreutils
+
+xxi_build_file_type="v2"
+
+# Package_state can be Stable, unstable, untested, in_dev
+package_state="in_dev"
+
+check_depends() {
+    check_command_exist make
+    check_command_exist gcc
+    check_command_exist wget
+    check_command_exist tar
+}
+
+fetch_code() {
+    ensure_dir /XXI/Build/
+    mkdir -p /XXI/Build/coreutils || fail "Failed to make build dir"
+    cd /XXI/Build/coreutils || fail "Failed to go to build dir when fetching code"
+    wget https://ftpmirror.gnu.org/coreutils/coreutils-9.11.tar.xz || fail "Failed to download code"
+    tar xpvf coreutils-9.11.tar.xz || fail "Failed to extract code"
+}
+
+build() {
+    cd /XXI/build/coreutils-9.11 || fail "Failed to go to build dir when building package"
+    ./configure --prefix=/usr --host=$LFS_TGT --build=$(build-aux/config.guess) --enable-install-program=hostname --without-selinux --disable-libcap || fail "Failed to configure package"
+    make || fail "Failed to make package"
+}
+
+install() {
+    cd /XXI/build/coreutils-9.11 || fail "Failed to go to build dir when installing package"
+    make install || fail "Failed to install package"
+}
